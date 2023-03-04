@@ -117,26 +117,47 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $phoneErr = validatePhone($phone);
     $passwordErr = validatePassword($password);
 
-    var_dump($usernameErr == "" && $emailErr == "" && $phoneErr == "" && $passwordErr == "");
     if ($usernameErr == "" && $emailErr == "" && $phoneErr == "" && $passwordErr == "") {
         $user = new User($username, $email, $phone, $password);
-        // Save the user data to the JSON file
-        $jsonData = file_get_contents('users.json');
+
+        // Check if the user already exists
+        $jsonData = file_get_contents('../users.json');
         $usersArray = json_decode($jsonData, true);
-        $usersArray[] = array(
-            'username' => $user->getUsername(),
-            'email' => $user->getEmail(),
-            'phone' => $user->getPhone(),
-            'password' => $user->getPassword(),
-        );
+        $userExists = false;
+        foreach ($usersArray as $existingUser) {
+            if ($existingUser['email'] == $user->getEmail() || $existingUser['username'] == $user->getUsername()) {
+                $userExists = true;
+                break;
+            }
+        }
 
-        $jsonData = json_encode($usersArray);
-        file_put_contents('../users.json', $jsonData);
+        if (!$userExists) {
+            // Add the new user to the array
+            $newUser = array(
+                'username' => $user->getUsername(),
+                'email' => $user->getEmail(),
+                'phone' => $user->getPhone(),
+                'password' => $user->getPassword(),
+            );
 
-        // Redirect to the success page
-        header('Location: ../views/login.php');
-        exit;
+            array_push($usersArray, $newUser);
+
+            // Save the updated user data to the JSON file
+            $jsonData = json_encode($usersArray);
+            file_put_contents('../users.json', $jsonData);
+
+            // Redirect to the success page
+            header('Location: ../views/login.php');
+            exit;
+        } else {
+            // Redirect to the create page with an error message
+            $error = "The email or username is already taken";
+            $user_params = "username=$username&email=$email&phone=$phone&password=$password";
+            header("Location: ../views/create.php?error_type=email&error=$error&$user_params");
+            exit;
+        }
     } else {
+        // Redirect to the create page with an error message
         $error = "";
         $error_type = "";
         if ($usernameErr != "") {
