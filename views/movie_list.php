@@ -3,14 +3,16 @@
 
 <head>
     <?php include_once 'templates/head.php';?>
-    
-    <link rel="stylesheet" href="../public/css/list.css">
 </head>
 
 <body>
-    <div class="container">
-        <h1>Movie List</h1>
+    <div class="container mt-5">
+        <div class="row">
+            <h2>Movie List</h2>
+            <button type="button" class="btn btn-danger ml-auto" onclick="location.href='../controllers/AuthController.php';">Logout</button>
+        </div>
 
+        <br><br>
         <form>
             <div class="form-group row">
                 <label for="title-search" class="col-sm-2 col-form-label">Search by title:</label>
@@ -45,12 +47,15 @@
             <div class="form-group row">
                 <div class="col-sm-12 d-flex">
                     <button type="submit" class="btn btn-primary mr-2">Search</button>
-                    <button id="updateButton" class="btn btn-secondary ml-auto" style="width: auto;">Update Movie
-                        List</button>
                 </div>
             </div>
         </form>
 
+        <br>
+        <div class="col-sm-12 d-flex">
+            <button id="updateButton" class="btn btn-secondary ml-auto" style="width: auto;">Update Movie List</button>
+        </div>
+        <br>
         <table id="movieTable" class="table table-striped table-bordered">
             <thead>
                 <tr>
@@ -66,6 +71,7 @@
         </table>
     </div>
 
+    <br><br>
     <?php include_once 'templates/footer.php';?>
 
     <script src="../public/js/list.js"></script>
