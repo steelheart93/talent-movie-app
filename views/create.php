@@ -22,7 +22,6 @@ if (isset($_GET['error'])) {
 <body>
     <div class="container mt-5">
         <h2>Create Account</h2>
-
         <?php echo $error; ?>
 
         <br><br>
