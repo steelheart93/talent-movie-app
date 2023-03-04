@@ -1,0 +1,15 @@
+body {
+    background-color: whitesmoke;
+}
+
+.dataTables_info {
+    display: none;
+}
+
+#movieTable {
+    width: 100%;
+}
+
+#movieTable td:nth-child(4) {
+    vertical-align: middle;
+}
