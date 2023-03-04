@@ -55,6 +55,7 @@ if (isset($_GET['error'])) {
                 </div>
             </div>
             <button type="submit" class="btn btn-primary">Submit</button>
+            <a href="login.php" class="btn btn-link">Return to login</a>
         </form>
     </div>
 
