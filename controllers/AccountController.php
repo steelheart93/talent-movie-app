@@ -129,11 +129,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             'phone' => $user->getPhone(),
             'password' => $user->getPassword(),
         );
+
         $jsonData = json_encode($usersArray);
-        var_dump($jsonData);
         file_put_contents('../users.json', $jsonData);
+
         // Redirect to the success page
-        header('Location: success.php');
+        header('Location: ../views/login.php');
         exit;
     } else {
         $error = "";
@@ -155,7 +156,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $error_type = "password";
         }
 
-        header("Location: ../views/create.php?error_type=$error_type&error=$error");
+        $user_params = "username=$username&email=$email&phone=$phone&password=$password";
+        header("Location: ../views/create.php?error_type=$error_type&error=$error&$user_params");
         exit;
     }
 }
