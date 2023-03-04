@@ -1,3 +1,15 @@
+<?php
+// Initialize session
+session_start();
+
+// Check if user has logged in
+if (!isset($_SESSION["username"]) || $_SESSION["username"] === "") {
+    // If user is not logged in, redirect to login page
+    header("location: login.php");
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -73,6 +85,7 @@
 
     <br><br>
     <?php include_once 'templates/footer.php';?>
+    <br>
 
     <script src="../public/js/list.js"></script>
 </body>
